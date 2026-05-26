@@ -3,9 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Santha T - Profile</title>
+    <title>Santha T | Teacher Profile</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --primary: #6c63ff;
+            --secondary: #ff6584;
+            --accent: #43e97b;
+            --dark: #0a0a1a;
+            --card: rgba(255,255,255,0.05);
+            --border: rgba(255,255,255,0.1);
+            --text: rgba(255,255,255,0.85);
+            --muted: rgba(255,255,255,0.45);
+        }
 
         * {
             margin: 0;
@@ -15,8 +26,11 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: #0f0c29;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            background: var(--dark);
+            background-image:
+                radial-gradient(ellipse at 20% 50%, rgba(108,99,255,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(255,101,132,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 80%, rgba(67,233,123,0.08) 0%, transparent 50%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -24,157 +38,207 @@
             padding: 30px 15px;
         }
 
+        /* ===== PARTICLES ===== */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(108,99,255,0.5);
+            animation: float linear infinite;
+        }
+
+        .particle:nth-child(1)  { left: 10%; animation-duration: 12s; animation-delay: 0s;   width: 3px; height: 3px; }
+        .particle:nth-child(2)  { left: 25%; animation-duration: 18s; animation-delay: 2s;   width: 5px; height: 5px; background: rgba(255,101,132,0.5); }
+        .particle:nth-child(3)  { left: 40%; animation-duration: 14s; animation-delay: 4s;   width: 2px; height: 2px; }
+        .particle:nth-child(4)  { left: 60%; animation-duration: 20s; animation-delay: 1s;   width: 4px; height: 4px; background: rgba(67,233,123,0.5); }
+        .particle:nth-child(5)  { left: 75%; animation-duration: 16s; animation-delay: 3s;   width: 3px; height: 3px; }
+        .particle:nth-child(6)  { left: 90%; animation-duration: 11s; animation-delay: 5s;   width: 6px; height: 6px; background: rgba(255,101,132,0.4); }
+        .particle:nth-child(7)  { left: 50%; animation-duration: 22s; animation-delay: 2.5s; width: 2px; height: 2px; background: rgba(67,233,123,0.6); }
+        .particle:nth-child(8)  { left: 35%; animation-duration: 15s; animation-delay: 0.5s; width: 5px; height: 5px; }
+        .particle:nth-child(9)  { left: 80%; animation-duration: 13s; animation-delay: 3.5s; width: 3px; height: 3px; background: rgba(255,101,132,0.5); }
+        .particle:nth-child(10) { left: 5%;  animation-duration: 19s; animation-delay: 1.5s; width: 4px; height: 4px; background: rgba(67,233,123,0.4); }
+
+        @keyframes float {
+            0%   { transform: translateY(100vh) rotate(0deg);   opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+
+        /* ===== MAIN CARD ===== */
         .card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 30px;
-            max-width: 750px;
+            position: relative;
+            z-index: 1;
+            background: rgba(15, 15, 35, 0.85);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            max-width: 780px;
             width: 100%;
             overflow: hidden;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            box-shadow:
+                0 40px 100px rgba(0,0,0,0.6),
+                0 0 0 1px rgba(108,99,255,0.1),
+                inset 0 1px 0 rgba(255,255,255,0.1);
         }
 
         /* ===== HEADER ===== */
         .header {
-            background: linear-gradient(135deg, #667eea, #764ba2, #f64f59);
-            padding: 60px 40px 80px;
-            text-align: center;
             position: relative;
+            padding: 60px 40px 100px;
+            text-align: center;
             overflow: hidden;
         }
 
-        .header::before {
-            content: '';
+        .header-bg {
             position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
-            animation: pulse 4s ease-in-out infinite;
+            inset: 0;
+            background: linear-gradient(135deg, #6c63ff 0%, #ff6584 50%, #43e97b 100%);
+            opacity: 0.15;
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.1); opacity: 1; }
-        }
-
-        .header::after {
-            content: '';
+        .header-shape {
             position: absolute;
-            bottom: -40px;
+            bottom: -2px;
             left: 0;
             right: 0;
-            height: 80px;
-            background: #0f0c29;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            clip-path: ellipse(55% 100% at 50% 100%);
+            height: 70px;
+            background: rgba(15, 15, 35, 0.85);
+            clip-path: ellipse(60% 100% at 50% 100%);
         }
 
-        .avatar-wrapper {
+        .glow-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -60%);
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(108,99,255,0.2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* ===== AVATAR ===== */
+        .avatar-section {
             position: relative;
             display: inline-block;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
-        .avatar {
-            width: 130px;
-            height: 130px;
+        .avatar-outer {
+            width: 148px;
+            height: 148px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
-            border: 5px solid rgba(255, 255, 255, 0.6);
+            padding: 4px;
+            background: linear-gradient(135deg, #6c63ff, #ff6584, #43e97b, #6c63ff);
+            background-size: 300% 300%;
+            animation: gradientRotate 3s ease infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes gradientRotate {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a1a3e, #2d2d5e);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 52px;
-            font-weight: 800;
+            font-size: 54px;
+            font-weight: 900;
             color: white;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            border: 3px solid rgba(15,15,35,0.9);
+            letter-spacing: 1px;
         }
 
-        .avatar-ring {
+        .status-badge {
             position: absolute;
-            top: -8px;
-            left: -8px;
-            right: -8px;
-            bottom: -8px;
+            bottom: 6px;
+            right: 6px;
+            background: #43e97b;
+            width: 22px;
+            height: 22px;
             border-radius: 50%;
-            border: 3px solid transparent;
-            background: linear-gradient(45deg, #fff, transparent, #fff) border-box;
-            animation: spin 6s linear infinite;
+            border: 3px solid rgba(15,15,35,0.9);
+            animation: pulse-green 2s ease-in-out infinite;
         }
 
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .online-dot {
-            position: absolute;
-            bottom: 8px;
-            right: 8px;
-            width: 20px;
-            height: 20px;
-            background: #00e676;
-            border-radius: 50%;
-            border: 3px solid white;
-            z-index: 2;
-            animation: blink 2s ease-in-out infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(67,233,123,0.5); }
+            50%       { box-shadow: 0 0 0 8px rgba(67,233,123,0); }
         }
 
         .header h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: white;
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: #ffffff;
             letter-spacing: 2px;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            text-shadow: 0 0 40px rgba(108,99,255,0.5);
             position: relative;
             z-index: 1;
+            margin-bottom: 8px;
         }
 
-        .header .tagline {
-            color: rgba(255,255,255,0.85);
-            font-size: 1rem;
-            margin-top: 8px;
-            letter-spacing: 3px;
+        .header-subtitle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(108,99,255,0.2);
+            border: 1px solid rgba(108,99,255,0.3);
+            border-radius: 50px;
+            padding: 6px 20px;
+            color: #a5b4fc;
+            font-size: 0.88rem;
+            font-weight: 500;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            font-weight: 400;
             position: relative;
             z-index: 1;
         }
 
         /* ===== BODY ===== */
         .body {
-            padding: 20px 40px 40px;
+            padding: 10px 40px 50px;
         }
 
-        /* ===== INFO CARDS ===== */
+        /* ===== INFO GRID ===== */
         .info-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            margin: 30px 0;
+            gap: 16px;
+            margin-bottom: 36px;
         }
 
         .info-card {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 20px;
-            padding: 25px 15px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 28px 18px;
             text-align: center;
-            transition: all 0.3s ease;
-            cursor: default;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             position: relative;
             overflow: hidden;
+            cursor: default;
         }
 
         .info-card::before {
@@ -183,253 +247,467 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-            border-radius: 3px 3px 0 0;
+            height: 2px;
+            border-radius: 2px 2px 0 0;
         }
+
+        .info-card.purple::before { background: linear-gradient(90deg, #6c63ff, #a78bfa); }
+        .info-card.pink::before   { background: linear-gradient(90deg, #ff6584, #f472b6); }
+        .info-card.green::before  { background: linear-gradient(90deg, #43e97b, #38f9d7); }
+
+        .info-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(108,99,255,0.1), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .info-card.pink::after  { background: radial-gradient(circle at 50% 0%, rgba(255,101,132,0.1), transparent 70%); }
+        .info-card.green::after { background: radial-gradient(circle at 50% 0%, rgba(67,233,123,0.1), transparent 70%); }
 
         .info-card:hover {
-            background: rgba(255,255,255,0.1);
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(102,126,234,0.3);
-            border-color: rgba(102,126,234,0.4);
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(108,99,255,0.4);
+            box-shadow: 0 20px 50px rgba(108,99,255,0.25);
         }
 
-        .info-card .emoji {
-            font-size: 2.2rem;
-            margin-bottom: 10px;
+        .info-card.pink:hover  { border-color: rgba(255,101,132,0.4); box-shadow: 0 20px 50px rgba(255,101,132,0.25); }
+        .info-card.green:hover { border-color: rgba(67,233,123,0.4);  box-shadow: 0 20px 50px rgba(67,233,123,0.25); }
+
+        .info-card:hover::after { opacity: 1; }
+
+        .info-icon {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
             display: block;
+            position: relative;
+            z-index: 1;
         }
 
-        .info-card .label {
-            font-size: 0.75rem;
-            color: rgba(255,255,255,0.5);
+        .info-label {
+            font-size: 0.7rem;
+            color: var(--muted);
             text-transform: uppercase;
             letter-spacing: 2px;
-            font-weight: 500;
-            margin-bottom: 6px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
         }
 
-        .info-card .value {
+        .info-value {
             font-size: 1.1rem;
             font-weight: 700;
             color: #fff;
+            position: relative;
+            z-index: 1;
         }
 
         /* ===== SECTION ===== */
         .section {
-            margin-top: 35px;
+            margin-top: 36px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6c63ff, #a78bfa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
         }
 
         .section-title {
             font-size: 1rem;
             font-weight: 700;
-            color: rgba(255,255,255,0.9);
+            color: #fff;
             text-transform: uppercase;
             letter-spacing: 2px;
-            margin-bottom: 18px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
 
-        .section-title::after {
-            content: '';
+        .section-line {
             flex: 1;
             height: 1px;
-            background: linear-gradient(90deg, rgba(102,126,234,0.6), transparent);
+            background: linear-gradient(90deg, rgba(108,99,255,0.4), transparent);
         }
 
         /* ===== ABOUT ===== */
         .about-box {
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 18px;
-            padding: 25px;
-            color: rgba(255,255,255,0.75);
-            line-height: 1.9;
-            font-size: 0.95rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            color: var(--text);
+            line-height: 2;
+            font-size: 0.94rem;
             font-weight: 300;
+            position: relative;
+            overflow: hidden;
         }
 
-        .about-box span {
+        .about-box::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 8rem;
+            color: rgba(108,99,255,0.08);
+            font-family: Georgia, serif;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .about-box .highlight {
             color: #a78bfa;
             font-weight: 600;
         }
 
+        .about-box .highlight-pink  { color: #f472b6; font-weight: 600; }
+        .about-box .highlight-green { color: #34d399; font-weight: 600; }
+
+        /* ===== STATS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .stat-card:hover {
+            background: rgba(108,99,255,0.08);
+            border-color: rgba(108,99,255,0.3);
+            transform: translateY(-6px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #6c63ff, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .stat-card:nth-child(2) .stat-number { background: linear-gradient(135deg, #ff6584, #f472b6); -webkit-background-clip: text; background-clip: text; }
+        .stat-card:nth-child(3) .stat-number { background: linear-gradient(135deg, #43e97b, #38f9d7); -webkit-background-clip: text; background-clip: text; }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
         /* ===== SKILLS ===== */
-        .skills-wrap {
+        .skills-grid {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
         }
 
-        .skill {
-            padding: 9px 22px;
+        .skill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 20px;
             border-radius: 50px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
-            letter-spacing: 0.5px;
             transition: all 0.3s ease;
             cursor: default;
+            letter-spacing: 0.3px;
         }
 
-        .skill:nth-child(1) { background: rgba(102,126,234,0.2); color: #818cf8; border: 1px solid rgba(102,126,234,0.3); }
-        .skill:nth-child(2) { background: rgba(236,72,153,0.2); color: #f472b6; border: 1px solid rgba(236,72,153,0.3); }
-        .skill:nth-child(3) { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
-        .skill:nth-child(4) { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
-        .skill:nth-child(5) { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
-        .skill:nth-child(6) { background: rgba(59,130,246,0.2); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
-        .skill:nth-child(7) { background: rgba(168,85,247,0.2); color: #c084fc; border: 1px solid rgba(168,85,247,0.3); }
-        .skill:nth-child(8) { background: rgba(20,184,166,0.2); color: #2dd4bf; border: 1px solid rgba(20,184,166,0.3); }
-
-        .skill:hover {
-            transform: translateY(-4px) scale(1.05);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        .skill-tag:hover {
+            transform: translateY(-4px) scale(1.06);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
         }
 
-        /* ===== GITHUB BUTTON ===== */
-        .github-wrapper {
+        .s1 { background: rgba(108,99,255,0.15); color: #a78bfa; border: 1px solid rgba(108,99,255,0.3); }
+        .s2 { background: rgba(255,101,132,0.15); color: #f472b6; border: 1px solid rgba(255,101,132,0.3); }
+        .s3 { background: rgba(67,233,123,0.15);  color: #34d399; border: 1px solid rgba(67,233,123,0.3); }
+        .s4 { background: rgba(245,158,11,0.15);  color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+        .s5 { background: rgba(239,68,68,0.15);   color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+        .s6 { background: rgba(59,130,246,0.15);  color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+        .s7 { background: rgba(168,85,247,0.15);  color: #c084fc; border: 1px solid rgba(168,85,247,0.3); }
+        .s8 { background: rgba(20,184,166,0.15);  color: #2dd4bf; border: 1px solid rgba(20,184,166,0.3); }
+
+        /* ===== GITHUB SECTION ===== */
+        .github-section {
             margin-top: 40px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 35px;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .github-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(108,99,255,0.05), transparent, rgba(255,101,132,0.05));
+        }
+
+        .github-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .github-sub {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
         }
 
         .github-btn {
             display: inline-flex;
             align-items: center;
             gap: 12px;
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            background: linear-gradient(135deg, #1a1a3a, #2d2d5a);
             color: white;
-            padding: 16px 40px;
+            padding: 16px 45px;
             border-radius: 50px;
             text-decoration: none;
             font-size: 1rem;
-            font-weight: 600;
-            border: 1px solid rgba(255,255,255,0.15);
-            transition: all 0.3s ease;
+            font-weight: 700;
+            border: 1px solid rgba(108,99,255,0.3);
+            transition: all 0.4s ease;
             box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 1;
             letter-spacing: 0.5px;
         }
 
         .github-btn:hover {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            transform: translateY(-4px);
-            box-shadow: 0 20px 50px rgba(102,126,234,0.5);
-            border-color: rgba(102,126,234,0.5);
+            background: linear-gradient(135deg, #6c63ff, #a78bfa);
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 25px 60px rgba(108,99,255,0.5);
+            border-color: rgba(108,99,255,0.6);
         }
 
         .github-btn svg {
             width: 22px;
             height: 22px;
             fill: white;
-            transition: transform 0.3s ease;
+            transition: transform 0.5s ease;
         }
 
         .github-btn:hover svg {
             transform: rotate(360deg);
         }
 
-        /* ===== STATS ===== */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
+        .github-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 25px;
+            position: relative;
+            z-index: 1;
         }
 
-        .stat-box {
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 18px;
-            padding: 20px;
+        .gh-stat {
             text-align: center;
-            transition: all 0.3s ease;
         }
 
-        .stat-box:hover {
-            background: rgba(102,126,234,0.1);
-            border-color: rgba(102,126,234,0.3);
-            transform: translateY(-5px);
-        }
-
-        .stat-number {
-            font-size: 1.8rem;
+        .gh-stat-num {
+            font-size: 1.3rem;
             font-weight: 800;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: #a78bfa;
         }
 
-        .stat-label {
-            font-size: 0.78rem;
-            color: rgba(255,255,255,0.5);
+        .gh-stat-label {
+            font-size: 0.75rem;
+            color: var(--muted);
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin-top: 5px;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .contact-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .contact-item:hover {
+            background: rgba(108,99,255,0.08);
+            border-color: rgba(108,99,255,0.3);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .ci-purple { background: rgba(108,99,255,0.2); }
+        .ci-pink   { background: rgba(255,101,132,0.2); }
+        .ci-green  { background: rgba(67,233,123,0.2); }
+        .ci-yellow { background: rgba(245,158,11,0.2); }
+
+        .contact-info .c-label {
+            font-size: 0.72rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
             font-weight: 500;
+        }
+
+        .contact-info .c-value {
+            font-size: 0.92rem;
+            color: #fff;
+            font-weight: 600;
+            margin-top: 2px;
         }
 
         /* ===== FOOTER ===== */
         .footer {
-            text-align: center;
-            padding: 20px 40px;
-            border-top: 1px solid rgba(255,255,255,0.07);
-            color: rgba(255,255,255,0.3);
-            font-size: 0.8rem;
-            letter-spacing: 1px;
-            margin-top: 10px;
+            background: rgba(0,0,0,0.3);
+            border-top: 1px solid var(--border);
+            padding: 22px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
-        .footer span {
-            color: #f64f59;
+        .footer-left {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .footer-left span { color: #ff6584; }
+
+        .footer-right {
+            display: flex;
+            gap: 8px;
+        }
+
+        .footer-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: dotPulse 1.5s ease-in-out infinite;
+        }
+
+        .fd1 { background: #6c63ff; animation-delay: 0s; }
+        .fd2 { background: #ff6584; animation-delay: 0.2s; }
+        .fd3 { background: #43e97b; animation-delay: 0.4s; }
+
+        @keyframes dotPulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50%       { transform: scale(1.5); opacity: 1; }
         }
 
         /* ===== RESPONSIVE ===== */
-        @media (max-width: 550px) {
-            .info-grid {
-                grid-template-columns: 1fr 1fr;
-            }
+        @media (max-width: 580px) {
+            .info-grid    { grid-template-columns: 1fr 1fr; }
+            .stats-grid   { grid-template-columns: 1fr 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
 
-            .stats-grid {
-                grid-template-columns: 1fr 1fr;
-            }
+            .header h1 { font-size: 2rem; }
+            .header     { padding: 50px 20px 90px; }
+            .body       { padding: 10px 20px 40px; }
+            .footer     { padding: 20px; flex-direction: column; text-align: center; }
 
-            .header h1 {
-                font-size: 1.8rem;
-            }
-
-            .body {
-                padding: 20px 20px 30px;
-            }
-
-            .header {
-                padding: 50px 20px 70px;
-            }
+            .github-stats { gap: 20px; }
+            .github-section { padding: 25px 20px; }
         }
 
         @media (max-width: 380px) {
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
+            .info-grid  { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
+<!-- Particles -->
+<div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+</div>
+
 <div class="card">
 
     <!-- ===== HEADER ===== -->
     <div class="header">
-        <div class="avatar-wrapper">
-            <div class="avatar">ST</div>
-            <div class="online-dot"></div>
+        <div class="header-bg"></div>
+        <div class="glow-ring"></div>
+
+        <div class="avatar-section">
+            <div class="avatar-outer">
+                <div class="avatar-inner">ST</div>
+            </div>
+            <div class="status-badge"></div>
         </div>
+
         <h1>Santha T</h1>
-        <p class="tagline">✦ Professional Teacher ✦</p>
+        <div class="header-subtitle">
+            ✦ Professional Teacher ✦
+        </div>
+
+        <div class="header-shape"></div>
     </div>
 
     <!-- ===== BODY ===== -->
@@ -437,97 +715,186 @@
 
         <!-- Info Cards -->
         <div class="info-grid">
-            <div class="info-card">
-                <span class="emoji">👩‍🏫</span>
-                <div class="label">Profession</div>
-                <div class="value">Teacher</div>
+            <div class="info-card purple">
+                <span class="info-icon">👩‍🏫</span>
+                <div class="info-label">Profession</div>
+                <div class="info-value">Teacher</div>
             </div>
-            <div class="info-card">
-                <span class="emoji">🎓</span>
-                <div class="label">Qualification</div>
-                <div class="value">M.A</div>
+            <div class="info-card pink">
+                <span class="info-icon">🎓</span>
+                <div class="info-label">Qualification</div>
+                <div class="info-value">M.A</div>
             </div>
-            <div class="info-card">
-                <span class="emoji">🌟</span>
-                <div class="label">Status</div>
-                <div class="value">Active</div>
+            <div class="info-card green">
+                <span class="info-icon">✅</span>
+                <div class="info-label">Status</div>
+                <div class="info-value">Active</div>
             </div>
         </div>
 
         <!-- About -->
         <div class="section">
-            <div class="section-title">📝 About</div>
+            <div class="section-header">
+                <div class="section-icon">📝</div>
+                <div class="section-title">About Me</div>
+                <div class="section-line"></div>
+            </div>
             <div class="about-box">
-                Hello! I'm <span>Santha T</span>, a passionate and dedicated educator
-                holding a <span>Master of Arts (M.A)</span> degree. I am committed to
-                shaping young minds, building a strong educational foundation, and
-                inspiring students to achieve their highest potential through
-                <span>innovative teaching methods</span> and a nurturing learning environment.
+                Hello! I'm <span class="highlight">Santha T</span>, a passionate and 
+                dedicated educator holding a 
+                <span class="highlight-pink">Master of Arts (M.A)</span> degree. 
+                I specialize in creating 
+                <span class="highlight-green">engaging learning experiences</span> 
+                that inspire students to think critically and reach their full 
+                potential. My teaching philosophy combines traditional values 
+                with <span class="highlight">modern innovative techniques</span> 
+                to foster a positive and productive classroom environment.
             </div>
         </div>
 
         <!-- Stats -->
         <div class="section">
-            <div class="section-title">📊 Stats</div>
+            <div class="section-header">
+                <div class="section-icon">📊</div>
+                <div class="section-title">Statistics</div>
+                <div class="section-line"></div>
+            </div>
             <div class="stats-grid">
-                <div class="stat-box">
+                <div class="stat-card">
                     <div class="stat-number">5+</div>
                     <div class="stat-label">Years Experience</div>
                 </div>
-                <div class="stat-box">
+                <div class="stat-card">
                     <div class="stat-number">500+</div>
                     <div class="stat-label">Students Taught</div>
                 </div>
-                <div class="stat-box">
+                <div class="stat-card">
                     <div class="stat-number">M.A</div>
-                    <div class="stat-label">Degree</div>
+                    <div class="stat-label">Qualification</div>
                 </div>
             </div>
         </div>
 
         <!-- Skills -->
         <div class="section">
-            <div class="section-title">🛠️ Skills</div>
-            <div class="skills-wrap">
-                <span class="skill">📖 Curriculum Design</span>
-                <span class="skill">💬 Communication</span>
-                <span class="skill">🌱 Mentoring</span>
-                <span class="skill">💡 Critical Thinking</span>
-                <span class="skill">🎯 Goal Setting</span>
-                <span class="skill">💻 E-Learning</span>
-                <span class="skill">👥 Leadership</span>
-                <span class="skill">🔬 Research</span>
+            <div class="section-header">
+                <div class="section-icon">🛠️</div>
+                <div class="section-title">Skills</div>
+                <div class="section-line"></div>
+            </div>
+            <div class="skills-grid">
+                <span class="skill-tag s1">📖 Curriculum Design</span>
+                <span class="skill-tag s2">💬 Communication</span>
+                <span class="skill-tag s3">🌱 Student Mentoring</span>
+                <span class="skill-tag s4">💡 Critical Thinking</span>
+                <span class="skill-tag s5">🎯 Goal Setting</span>
+                <span class="skill-tag s6">💻 E-Learning</span>
+                <span class="skill-tag s7">👥 Leadership</span>
+                <span class="skill-tag s8">🔬 Research</span>
             </div>
         </div>
 
-        <!-- GitHub Button -->
-        <div class="github-wrapper">
+        <!-- Contact -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">📬</div>
+                <div class="section-title">Contact Info</div>
+                <div class="section-line"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon ci-purple">📧</div>
+                    <div class="contact-info">
+                        <div class="c-label">Email</div>
+                        <div class="c-value">santha.t@email.com</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon ci-pink">📍</div>
+                    <div class="contact-info">
+                        <div class="c-label">Location</div>
+                        <div class="c-value">Tamil Nadu, India</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon ci-green">📱</div>
+                    <div class="contact-info">
+                        <div class="c-label">Phone</div>
+                        <div class="c-value">+91 XXXXX XXXXX</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon ci-yellow">🏫</div>
+                    <div class="contact-info">
+                        <div class="c-label">Department</div>
+                        <div class="c-value">Arts & Humanities</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GitHub Section -->
+        <div class="github-section">
+            <div class="github-title">🐙 GitHub Profile</div>
+            <div class="github-sub">Connect & Collaborate on GitHub</div>
+
             <a href="https://github.com/SanthaT" class="github-btn" target="_blank">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303
-                    3.438 9.8 8.205 11.385.6.113.82-.258.82-.577
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12
+                    0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577
                     0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61
-                    C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729
-                    1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305
-                    3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93
-                    0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176
-                    0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405
-                    1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23
-                    3.285-1.23.645 1.653.24 2.873.12 3.176.765.84
-                    1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475
-                    5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015
-                    3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592
-                    24 12.297c0-6.627-5.373-12-12-12"/>
+                    C4.422 18.07 3.633 17.7 3.633 17.7
+                    c-1.087-.744.084-.729.084-.729
+                    1.205.084 1.838 1.236 1.838 1.236
+                    1.07 1.835 2.809 1.305 3.495.998
+                    .108-.776.417-1.305.76-1.605
+                    -2.665-.3-5.466-1.332-5.466-5.93
+                    0-1.31.465-2.38 1.235-3.22
+                    -.135-.303-.54-1.523.105-3.176
+                    0 0 1.005-.322 3.3 1.23
+                    .96-.267 1.98-.399 3-.405
+                    1.02.006 2.04.138 3 .405
+                    2.28-1.552 3.285-1.23 3.285-1.23
+                    .645 1.653.24 2.873.12 3.176
+                    .765.84 1.23 1.91 1.23 3.22
+                    0 4.61-2.805 5.625-5.475 5.92
+                    .42.36.81 1.096.81 2.22
+                    0 1.606-.015 2.896-.015 3.286
+                    0 .315.21.69.825.57
+                    C20.565 22.092 24 17.592 24 12.297
+                    c0-6.627-5.373-12-12-12"/>
                 </svg>
-                View on GitHub
+                View GitHub Profile
             </a>
+
+            <div class="github-stats">
+                <div class="gh-stat">
+                    <div class="gh-stat-num">12</div>
+                    <div class="gh-stat-label">Repositories</div>
+                </div>
+                <div class="gh-stat">
+                    <div class="gh-stat-num">48</div>
+                    <div class="gh-stat-label">Followers</div>
+                </div>
+                <div class="gh-stat">
+                    <div class="gh-stat-num">36</div>
+                    <div class="gh-stat-label">Following</div>
+                </div>
+            </div>
         </div>
 
     </div>
 
     <!-- ===== FOOTER ===== -->
     <div class="footer">
-        Made with <span>♥</span> &nbsp;|&nbsp; © 2024 Santha T &nbsp;|&nbsp; Teacher · M.A Graduate
+        <div class="footer-left">
+            Made with <span>♥</span> &nbsp;|&nbsp; © 2024 Santha T &nbsp;|&nbsp; Teacher · M.A
+        </div>
+        <div class="footer-right">
+            <div class="footer-dot fd1"></div>
+            <div class="footer-dot fd2"></div>
+            <div class="footer-dot fd3"></div>
+        </div>
     </div>
 
 </div>
